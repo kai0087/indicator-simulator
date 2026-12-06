@@ -1,6 +1,6 @@
 # 指示ビラ・レイアウトシミュレータ
 
-![version](https://img.shields.io/badge/version-2.2.0-blue)
+![version](https://img.shields.io/badge/version-2.3.0-blue)
 ![license](https://img.shields.io/badge/license-MIT-green)
 
 製造ラインの「指示ビラ」（作業の指示を示すマス目の表示）のレイアウトを、スマホやパソコンで作って確認・印刷・共有できるWebアプリです。
@@ -89,6 +89,7 @@ tools/                版の数字を、まとめて更新するツール
 | `css/panel.css` | 編集パネルの見た目 |
 | `css/modal.css` | ポップアップの見た目（保存名・警告・QR共有・色の設定） |
 | `css/mode.css` | 閲覧モード（QRを読み取った側）の見た目 |
+| `css/mobile.css` | スマホ用の画面（下のメニュー・下から出る操作パネル。幅899px以下のときだけ有効） |
 | `css/print.css` | 印刷・PDFのときの見た目 |
 | `js/version.js` | 版の数字（ここが「正」。画面の「ver」表示は、ここから作られます） |
 | `js/config.js` | 定数（行・列の上限、初期の色、QR形式の番号など） |
@@ -102,6 +103,7 @@ tools/                版の数字を、まとめて更新するツール
 | `js/codec.js` | QRに入れるデータの作り方・読み方 |
 | `js/share.js` | QR共有の画面 |
 | `js/view.js` | QRを読み取った側の処理（閲覧モード） |
+| `js/mobile.js` | スマホ用の動き（パネルの開閉・キーボードに合わせた位置調整） |
 | `js/main.js` | 起動（最初の処理、オフライン用の登録） |
 | `vendor/qrcode.js` | QRコード生成ライブラリ（qrcode-generator、MIT） |
 | `tests/` | 確認の仕組み（`static_check.py`＝ファイルの中身の検査、`e2e_test.py`＝ブラウザでの動作テスト、`run_all.py`＝全部実行） |

@@ -1,0 +1,76 @@
+/* css/mobile.css — スマホ用の画面（幅899px以下）：下のメニュー＋下から出る操作パネル */
+/* （指示ビラ・レイアウトシミュレータ / MIT License） */
+
+.mobile-hint, #mobile-nav, .sheet-close { display: none; }
+
+@media (max-width: 899px) {
+    :root { --nav-h: calc(60px + env(safe-area-inset-bottom, 0px)); --sheet-bottom: var(--nav-h); }
+    body { padding: 8px 8px calc(var(--nav-h) + 12px); }
+    body.sheet-open { padding-bottom: calc(var(--nav-h) + 55vh); }
+    body.kb-open { --sheet-bottom: 0px; }
+
+    header { padding: 8px 12px; margin-bottom: 6px; }
+    h1 { font-size: 1rem; }
+    .tab-btn { padding: 10px 0; }
+    .preview-area { padding: 8px; }
+    .mobile-hint { display: block; text-align: center; font-size: 0.85rem; color: #6b7280; margin-bottom: 6px; }
+    body.view-mode .mobile-hint, body.view-mode #mobile-nav { display: none; }
+
+    /* 下から出る操作パネル（編集・マスの数・保存・その他）。ふだんは隠れている */
+    .control-panel, .grid-config-bar, .header-actions {
+        position: fixed; left: 0; right: 0; z-index: 200;
+        bottom: calc(var(--sheet-bottom) + var(--kb, 0px));
+        width: auto; max-height: 55vh; overflow-y: auto; margin: 0;
+        padding: 0 14px 16px; background: #fff; border: none; border-radius: 16px 16px 0 0;
+        box-shadow: 0 -4px 16px rgba(0,0,0,0.22);
+        transform: translateY(105%); visibility: hidden;
+        transition: transform 0.22s ease, visibility 0s linear 0.22s;
+    }
+    body.kb-open .control-panel, body.kb-open .grid-config-bar, body.kb-open .header-actions { max-height: calc(var(--vvh, 100vh) * 0.55); }
+    body[data-sheet="edit"] .control-panel, body[data-sheet="save"] .control-panel,
+    body[data-sheet="layout"] .grid-config-bar, body[data-sheet="menu"] .header-actions {
+        transform: none; visibility: visible; transition: transform 0.22s ease;
+    }
+
+    /* 編集・保存は同じパネルを使い、中身だけ切り替える */
+    .control-panel .panel-section { display: none; border-bottom: none; }
+    body[data-sheet="edit"] #sec-edit, body[data-sheet="save"] #sec-process, body[data-sheet="save"] #sec-save { display: block; }
+    .preset-list { max-height: 30vh; }
+
+    .sheet-close {
+        display: block; flex: 0 0 auto; position: sticky; top: 0; z-index: 5;
+        width: calc(100% + 28px); margin: 0 -14px 12px; padding: 14px;
+        text-align: left; font-size: 1rem; font-weight: bold; color: #374151;
+        background: #f3f4f6; border: none; border-bottom: 1px solid #e5e7eb; border-radius: 16px 16px 0 0;
+        touch-action: manipulation;
+    }
+
+    /* 「その他」：ボタンを縦に大きく並べ、消すボタンは離して置く */
+    .header-actions { flex-direction: column; flex-wrap: nowrap; gap: 10px; }
+    .header-actions .btn { width: 100%; justify-content: flex-start; padding: 14px; font-size: 1rem; }
+    .header-actions .btn[onclick^="openShareModal"] { display: none; }
+    .header-actions .btn-danger { margin-top: 14px; }
+
+    /* 指で押しやすい大きさ */
+    .btn { min-height: 44px; }
+    .color-btn { height: 44px; }
+    .toggle-btn { padding: 12px 8px; }
+    select { font-size: 1rem; min-height: 42px; }
+    .row-col-item { font-size: 1rem; }
+
+    /* 画面下のメニュー */
+    #mobile-nav {
+        display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 220;
+        height: var(--nav-h); padding-bottom: env(safe-area-inset-bottom, 0px);
+        background: #fff; border-top: 1px solid #d1d5db;
+    }
+    body.kb-open #mobile-nav { display: none; }
+    #mobile-nav button {
+        flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+        border: none; background: none; font-size: 0.72rem; font-weight: bold; color: #4b5563; touch-action: manipulation;
+    }
+    #mobile-nav button span { font-size: 1.4rem; line-height: 1; }
+    #mobile-nav button.active { color: var(--primary-color); background: #eff6ff; }
+}
+
+@media print { body, body.sheet-open { padding: 0 !important; } }

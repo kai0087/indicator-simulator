@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 指示ビラ・レイアウトシミュレータ ver 2.2.0 / MIT License / 内蔵ライブラリの権利表記は THIRD_PARTY_LICENSES.md を参照 -->
+<!-- 指示ビラ・レイアウトシミュレータ ver 2.3.0 / MIT License / 内蔵ライブラリの権利表記は THIRD_PARTY_LICENSES.md を参照 -->
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
@@ -17,6 +17,7 @@
     <link rel="stylesheet" href="css/panel.css">
     <link rel="stylesheet" href="css/modal.css">
     <link rel="stylesheet" href="css/mode.css">
+    <link rel="stylesheet" href="css/mobile.css">
     <link rel="stylesheet" href="css/print.css">
 </head>
 <body>
@@ -36,6 +37,7 @@
 
     <!-- 車型タブ -->
     <nav class="tab-bar no-print" id="tab-bar"></nav>
+    <div class="mobile-hint no-print">👆 マスをタップして、文字や色を変えます</div>
 
     <!-- 閲覧モードの案内バー（QRで受け取ったときだけ表示） -->
     <div class="view-bar no-print">
@@ -74,7 +76,7 @@
         <div class="control-panel no-print">
             
             <!-- 工程名 -->
-            <div class="panel-section">
+            <div class="panel-section" id="sec-process">
                 <div class="section-title">工程名</div>
                 <div class="input-group">
                     <input type="text" id="process-name" class="input-text" placeholder="例: A工程 ボルト締付" oninput="onProcessNameInput()">
@@ -82,7 +84,7 @@
             </div>
 
             <!-- マス編集セクション -->
-            <div class="panel-section">
+            <div class="panel-section" id="sec-edit">
                 <div class="section-title">
                     マスの個別編集
                     <span id="target-cell-label" class="target-indicator">1行 - 1列目</span>
@@ -115,7 +117,7 @@
             </div>
 
             <!-- レイアウト保存・読込セクション -->
-            <div class="panel-section">
+            <div class="panel-section" id="sec-save">
                 <div class="section-title">レイアウトの保存・管理</div>
                 <div class="input-group">
                     <input type="text" id="preset-name" class="input-text" style="font-size: 0.9rem;" placeholder="例: A工程_プリウス用">
@@ -129,6 +131,15 @@
         </div>
 
     </div>
+
+    <!-- スマホ用：画面下のメニュー（幅が狭いときだけ表示） -->
+    <nav id="mobile-nav" class="no-print">
+        <button type="button" data-sheet="edit"><span>✏️</span>編集</button>
+        <button type="button" data-sheet="layout"><span>📐</span>マスの数</button>
+        <button type="button" data-sheet="save"><span>💾</span>保存</button>
+        <button type="button" data-act="share"><span>🔗</span>共有</button>
+        <button type="button" data-sheet="menu"><span>⋯</span>その他</button>
+    </nav>
 
     <!-- 色の設定モーダル（背景色の一覧／指示記号の色の一覧） -->
     <div id="color-modal" class="modal-overlay no-print">
@@ -211,6 +222,7 @@
     <script src="js/codec.js"></script>
     <script src="js/share.js"></script>
     <script src="js/view.js"></script>
+    <script src="js/mobile.js"></script>
     <script src="js/main.js"></script>
 </body>
 </html>

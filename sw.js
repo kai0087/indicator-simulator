@@ -1,5 +1,5 @@
 // ===== 更新するときは、下の VERSION の数字を上げてから置き換える =====
-const VERSION = 'v2.2.0';
+const VERSION = 'v2.3.0';
 const CACHE_NAME = 'indicator-simulator-' + VERSION;
 const FILES = [
   './',
@@ -13,6 +13,7 @@ const FILES = [
   './css/panel.css',
   './css/modal.css',
   './css/mode.css',
+  './css/mobile.css',
   './css/print.css',
   './vendor/qrcode.js',
   './js/version.js',
@@ -27,6 +28,7 @@ const FILES = [
   './js/codec.js',
   './js/share.js',
   './js/view.js',
+  './js/mobile.js',
   './js/main.js'
 ];
 
