@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 指示ビラ・レイアウトシミュレータ ver 2.3.0 / MIT License / 内蔵ライブラリの権利表記は THIRD_PARTY_LICENSES.md を参照 -->
+<!-- 指示ビラ・レイアウトシミュレータ ver 2.4.0 / MIT License / 内蔵ライブラリの権利表記は THIRD_PARTY_LICENSES.md を参照 -->
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
@@ -36,13 +36,16 @@
     </header>
 
     <!-- 車型タブ -->
-    <nav class="tab-bar no-print" id="tab-bar"></nav>
+    <div class="tabs-sticky no-print" id="tabs-sticky">
+        <nav class="tab-bar" id="tab-bar"></nav>
+        <nav class="var-bar" id="var-bar"></nav>
+    </div>
     <div class="mobile-hint no-print">👆 マスをタップして、文字や色を変えます</div>
 
     <!-- 閲覧モードの案内バー（QRで受け取ったときだけ表示） -->
     <div class="view-bar no-print">
-        <div><div id="view-process" class="view-title-main">受け取った指示ビラ</div><div class="view-title-sub">閲覧用</div></div>
-        <button class="btn" onclick="exitViewMode()">✏️ 編集画面を開く</button>
+        <div><div id="view-process" class="view-title-main">受け取った指示ビラ</div><div class="view-title-sub">閲覧専用</div></div>
+        
     </div>
 
     <!-- メインコンテンツ -->
@@ -97,7 +100,7 @@
                         <input type="text" id="text-name" class="input-text" placeholder="例: ボルト締付" oninput="onNameInput()">
                         <button type="button" class="btn" onclick="clearName()">✕ クリア</button>
                     </div>
-                    <label class="sync-check"><input type="checkbox" id="name-sync"> 他の車型の同じ位置（行・列）にも反映する</label>
+                    <button type="button" id="name-copy-btn" class="btn" style="width: 100%; justify-content: center; margin-top: 8px;" onclick="copyNameToOthers()">📋 他の車型の同じ位置にコピー</button>
                 </div>
 
                 <!-- 分割切り替え -->
