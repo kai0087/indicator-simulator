@@ -27,7 +27,9 @@ body.view-mode .cell.selected { outline: none; }
 
 body.view-mode .tab-bar { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 1fr; }
 
-.tab-btn.hidden { display: none; }
+.tab-btn.hidden, .var-btn.hidden { display: none; }
+
+body.view-mode .var-bar { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 1fr; }
 
 .view-title-main { font-size: 1.1rem; }
 

@@ -158,15 +158,24 @@ select {
 
 /* 車型タブ（画面上部に固定） */
 .tab-bar {
-    position: sticky;
-    top: 0;
-    z-index: 50;
     display: grid;
     grid-template-columns: repeat(var(--tabs, 3), 1fr);
     gap: 8px;
-    background: var(--bg-color);
-    padding: 4px 0 10px;
+    padding: 4px 0 6px;
 }
+
+/* 車型タブとバリエーションの切り替えを、まとめて画面上部に固定 */
+.tabs-sticky { position: sticky; top: 0; z-index: 50; background: var(--bg-color); padding-bottom: 8px; }
+
+.var-bar { display: grid; grid-template-columns: repeat(var(--vars, 2), 1fr); gap: 8px; }
+
+.var-btn {
+    padding: 9px 0; font-size: 1rem; font-weight: bold;
+    border: 2px solid var(--border-color); border-radius: 8px;
+    background: #fff; color: var(--text-main); cursor: pointer; touch-action: manipulation;
+}
+
+.var-btn.active { background: #1f2937; border-color: #1f2937; color: #fff; }
 
 .tab-btn {
     padding: 12px 0;
