@@ -1,5 +1,5 @@
 // ===== 更新するときは、下の VERSION の数字を上げてから置き換える =====
-const VERSION = 'v2.4.0';
+const VERSION = 'v2.4.1';
 const CACHE_NAME = 'indicator-simulator-' + VERSION;
 const FILES = [
   './',
@@ -35,7 +35,10 @@ const FILES = [
 // インストール時：必要なファイルを端末に保存
 self.addEventListener('install', function (event) {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(function (cache) { return cache.addAll(FILES); })
+    // 端末のブラウザが持っている古いコピーを使わず、必ずサーバーから最新を取る（cache: 'reload'）
+    caches.open(CACHE_NAME).then(function (cache) {
+      return Promise.all(FILES.map(function (f) { return cache.add(new Request(f, { cache: 'reload' })); }));
+    })
   );
   self.skipWaiting();
 });
@@ -57,7 +60,7 @@ self.addEventListener('fetch', function (event) {
   if (event.request.method !== 'GET') return;
   event.respondWith(
     caches.match(event.request).then(function (cached) {
-      var network = fetch(event.request).then(function (res) {
+      var network = fetch(event.request, { cache: 'no-cache' }).then(function (res) {
         if (res && res.ok && new URL(event.request.url).origin === self.location.origin) {
           var copy = res.clone();
           caches.open(CACHE_NAME).then(function (cache) { cache.put(event.request, copy); });

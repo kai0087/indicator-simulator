@@ -1,6 +1,6 @@
 # 指示ビラ・レイアウトシミュレータ
 
-![version](https://img.shields.io/badge/version-2.4.0-blue)
+![version](https://img.shields.io/badge/version-2.4.1-blue)
 ![license](https://img.shields.io/badge/license-MIT-green)
 
 製造ラインの「指示ビラ」（作業の指示を示すマス目の表示）のレイアウトを、スマホやパソコンで作って確認・印刷・共有できるWebアプリです。
