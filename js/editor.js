@@ -25,7 +25,7 @@ function clearSymbol(field) {
 function allClear() {
     if (!confirm('全てのタブの、工程名・作業名・指示記号（背景色を含む）をすべて消します。よろしいですか？\n（マスの数と、左右の分割は、そのままです）')) return;
     project.processName = '';
-    TYPES.forEach(t => project.sheets[t].cells.forEach(c => {
+    SHEET_KEYS.forEach(t => project.sheets[t].cells.forEach(c => {
         c.name = '';
         SYMBOL_FIELDS.forEach(f => {
             c[`${f.key}Text`] = '';
@@ -82,7 +82,6 @@ function selectCell(index) {
     setSplitUI(data.isSplit);
 
     document.getElementById('text-name').value = data.name || '';
-    document.getElementById('name-sync').checked = false;
     SYMBOL_FIELDS.forEach(f => { document.getElementById(`text-${f.key}`).value = data[`${f.key}Text`]; });
 
     syncPalettes(data);
@@ -122,10 +121,9 @@ function updateCellData() {
     renderGrid();
 }
 
-// --- 作業名：クリアと、他の車型への反映 ---
+// --- 作業名：クリアと、他の車型へのコピー ---
 function onNameInput() {
     updateCellData();
-    syncNameToOthers();
 }
 
 function clearName() {
@@ -133,16 +131,24 @@ function clearName() {
     onNameInput();
 }
 
-// チェックが入っているとき、他の車型の「同じ行・同じ列」のマスにも作業名を反映する
-// （相手にその行・列がないときは、その車型だけ何もしない）
-function syncNameToOthers() {
-    if (!document.getElementById('name-sync').checked) return;
+// ボタンを押したとき、今の作業名を、他のすべての車型・バリエーションの「同じ行・同じ列」のマスにコピーする
+// （相手にその行・列がないときは、その1枚だけ何もしない）
+let copyTimer = null;
+
+function copyNameToOthers() {
     const name = gridState.cells[selectedCellIndex].name;
+    if (!name && !confirm('作業名が空です。他の車型の同じ位置の作業名も、空にします。よろしいですか？')) return;
     const rc = rcOf(gridState, selectedCellIndex);
-    TYPES.forEach(t => {
-        if (t === activeType) return;
-        const sheet = project.sheets[t];
+    const here = sheetKey(activeType, activeVar);
+    let n = 0;
+    SHEET_KEYS.forEach(k => {
+        if (k === here) return;
+        const sheet = project.sheets[k];
         const i = indexOfRC(sheet, rc.r, rc.c);
-        if (i >= 0) sheet.cells[i].name = name;
+        if (i >= 0) { sheet.cells[i].name = name; n++; }
     });
+    const btn = document.getElementById('name-copy-btn');
+    btn.textContent = n ? `✓ ${n}か所にコピーしました` : '同じ位置のマスがありませんでした';
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => { btn.textContent = '📋 他の車型の同じ位置にコピー'; }, 2000);
 }

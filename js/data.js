@@ -24,7 +24,7 @@ function defaultRowCols(type) {
 
 function createProject() {
     const sheets = {};
-    TYPES.forEach(t => { sheets[t] = newSheet(defaultRowCols(t)); });
+    SHEET_KEYS.forEach(k => { sheets[k] = newSheet(defaultRowCols(keyParts(k).type)); });
     return { processName: '', sheets: sheets };
 }
 
@@ -39,7 +39,7 @@ function normalizeSheet(sheet) {
 
 function normalizeProject(proj) {
     proj.processName = String(proj.processName || '');
-    TYPES.forEach(t => { proj.sheets[t] = proj.sheets[t] ? normalizeSheet(proj.sheets[t]) : newSheet(defaultRowCols(t)); });
+    SHEET_KEYS.forEach(k => { proj.sheets[k] = proj.sheets[k] ? normalizeSheet(proj.sheets[k]) : newSheet(defaultRowCols(keyParts(k).type)); });
 }
 
 // マス番号 ⇔ （行, 列）の変換（どちらも0始まり）

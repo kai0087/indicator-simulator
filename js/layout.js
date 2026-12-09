@@ -82,13 +82,18 @@ function renderTabs() {
         btn.textContent = t;
         bar.appendChild(btn);
     });
+    renderVariants();
 }
 
 // 車型タブの切り替え
-function switchTab(type) {
+function switchTab(type, vi) {
+    vi = pickVar(type, vi);
     activeType = type;
-    gridState = project.sheets[type];
+    activeVar = vi;
+    lastVar[type] = vi;
+    gridState = project.sheets[sheetKey(type, vi)];
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.type === type));
+    renderVariants();
     syncControls();
     selectedCellIndex = 0;
     renderGrid();
@@ -134,4 +139,32 @@ function changeRowCols(r, v) {
     const next = gridState.rowCols.slice();
     next[r] = v;
     applyRowCols(next);
+}
+
+// --- バリエーション（車型タブの下の切り替え） ---
+const lastVar = {}; // 車型ごとに、最後に開いたバリエーションを覚える
+
+function pickVar(type, vi) {
+    if (vi === undefined) vi = lastVar[type] || 0;
+    if (viewKeys && !viewKeys.includes(sheetKey(type, vi))) { // 閲覧モードでは、受け取った分だけ
+        const ok = variantsOf(type).findIndex((v, i) => viewKeys.includes(sheetKey(type, i)));
+        if (ok >= 0) vi = ok;
+    }
+    return vi;
+}
+
+function renderVariants() {
+    const bar = document.getElementById('var-bar');
+    const vars = variantsOf(activeType);
+    bar.innerHTML = '';
+    bar.style.display = vars.length > 1 ? '' : 'none';
+    bar.style.setProperty('--vars', vars.length);
+    vars.forEach((v, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'var-btn' + (i === activeVar ? ' active' : '');
+        btn.textContent = v;
+        if (viewKeys && !viewKeys.includes(sheetKey(activeType, i))) btn.classList.add('hidden');
+        btn.onclick = () => switchTab(activeType, i);
+        bar.appendChild(btn);
+    });
 }

@@ -32,16 +32,16 @@ function drawQr(text) {
 function openShareModal() {
     const box = document.getElementById('share-types');
     box.innerHTML = '';
-    TYPES.forEach(t => {
+    SHEET_KEYS.forEach(t => {
         const label = document.createElement('label');
         label.className = 'share-check';
         const cb = document.createElement('input');
         cb.type = 'checkbox';
         cb.value = t;
-        cb.checked = (t === activeType); // 最初は表示中の車型だけチェック
+        cb.checked = (t === sheetKey(activeType, activeVar)); // 最初は表示中の車型だけチェック
         cb.onchange = updateQr;
         label.appendChild(cb);
-        label.appendChild(document.createTextNode(t));
+        label.appendChild(document.createTextNode(labelOf(t)));
         box.appendChild(label);
     });
     document.getElementById('share-modal').classList.add('active');

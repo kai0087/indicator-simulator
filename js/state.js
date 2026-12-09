@@ -8,3 +8,7 @@ let activeType = 'L4';   // 表示中の車型
 let gridState = null;    // 表示中の1枚（project.sheets[activeType]）
 
 let selectedCellIndex = 0;
+
+let activeVar = 0;      // 表示中のバリエーション（0始まり）
+
+let viewKeys = null;    // 閲覧モードで受け取った1枚のキー（通常は null）

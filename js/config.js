@@ -46,4 +46,14 @@ const SYMBOL_FIELDS = [
 const DEFAULT_ROWCOLS = { L4: [3, 3], V6: [3, 3], GD: [3, 3] }; // 行ごとの列数（[3, 3]＝2行3列）。最初の値で、いつでも変更可
 
 // --- QRコード共有（送りたい車型だけ選んで、本物のQRコードにする） ---
+// 車型ごとの「バリエーション」（車型タブの下で切り替える）。1つ目の名前は、従来の保存データ・QRと同じ扱い
+const VARIANTS = { L4: ['4Runner', 'GX'], V6: ['RH', 'LH'], GD: ['Conv', 'Hybrid'] };
+function variantsOf(type) { return VARIANTS[type] || ['標準']; }
+// 1枚ごとの名前（1つ目は「L4」、2つ目以降は「L4#1」の形）
+function sheetKey(type, vi) { return vi ? type + '#' + vi : type; }
+function keyParts(key) { const p = key.split('#'); return { type: p[0], vi: Number(p[1] || 0) }; }
+const SHEET_KEYS = [];
+TYPES.forEach(t => variantsOf(t).forEach((v, i) => SHEET_KEYS.push(sheetKey(t, i))));
+function labelOf(key) { const p = keyParts(key), v = variantsOf(p.type); return v.length > 1 ? p.type + ' ' + v[p.vi] : p.type; }
+
 const FORMAT_VERSION = 3; // 3：色を色コードで送る・指示記号の色を追加（1・2の古いQRも読み込める）

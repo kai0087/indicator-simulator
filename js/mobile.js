@@ -26,7 +26,7 @@
     function reveal() {
         var cell = document.querySelector('.cell.selected'), sheet = activeSheet();
         if (!cell || !sheet) return;
-        var top = document.getElementById('tab-bar').getBoundingClientRect().bottom + 4;
+        var top = document.getElementById('tabs-sticky').getBoundingClientRect().bottom + 4;
         var bottom = sheet.getBoundingClientRect().top - 4;
         var c = cell.getBoundingClientRect();
         if (c.bottom > bottom) window.scrollBy({ top: c.bottom - bottom, behavior: 'smooth' });
@@ -59,14 +59,21 @@
 
     // キーボードが出たとき、パネルがキーボードの上に乗るようにする
     var vv = window.visualViewport, wasKb = false;
+    // 文字を入力中のときだけ「キーボードが出ている」と見なす（閉じたあとに、状態が残らないようにする）
+    function typing() {
+        var a = document.activeElement;
+        return !!a && (a.tagName === 'TEXTAREA' || (a.tagName === 'INPUT' && /^(text|search|tel|number|email|url)$/.test(a.type)));
+    }
     function onViewport() {
-        var kb = Math.max(0, window.innerHeight - vv.height - vv.offsetTop), open = kb > 100;
+        if (!vv) return;
+        var kb = Math.max(0, window.innerHeight - vv.height - vv.offsetTop), open = typing() && kb > 100;
         root.style.setProperty('--kb', (open ? kb : 0) + 'px');
-        root.style.setProperty('--vvh', vv.height + 'px');
+        if (open) root.style.setProperty('--vvh', vv.height + 'px'); else root.style.removeProperty('--vvh');
         body.classList.toggle('kb-open', open);
         if (open !== wasKb) { wasKb = open; setTimeout(reveal, 300); }
     }
     if (vv) { vv.addEventListener('resize', onViewport); vv.addEventListener('scroll', onViewport); }
+    document.addEventListener('focusout', function () { [50, 300, 700].forEach(function (t) { setTimeout(onViewport, t); }); });
 
     window.addEventListener('beforeprint', function () { setSheet(''); });
     if (mq.addEventListener) mq.addEventListener('change', function () { if (!mq.matches) setSheet(''); });

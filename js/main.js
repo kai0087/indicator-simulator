@@ -8,7 +8,7 @@ window.onload = function() {
     renderTabs();
     buildSymbolControls();
     project = createProject();
-    gridState = project.sheets[activeType];
+    gridState = project.sheets[sheetKey(activeType, activeVar)];
     syncControls();
     renderGrid();
     renderColorPalettes();

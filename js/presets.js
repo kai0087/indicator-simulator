@@ -8,7 +8,7 @@ let firstIssue = null;
 
 function findColorMismatches() {
     const issues = [];
-    TYPES.forEach(type => {
+    SHEET_KEYS.forEach(type => { // type は、1枚ごとの名前（例 L4、L4#1）
         const sheet = project.sheets[type];
         sheet.cells.forEach((cell, index) => {
             const rc = rcOf(sheet, index);
@@ -30,7 +30,7 @@ function findColorMismatches() {
                 issues.push({
                     type: type,
                     index: index,
-                    place: `${type} ${r}行-${c}列目${ch.side}`,
+                    place: `${labelOf(type)} ${r}行-${c}列目${ch.side}`,
                     text: text,
                     actualName: actual ? actual.name : '不明'
                 });
@@ -67,7 +67,8 @@ function closeWarnModal(save) {
     if (save) {
         if (pendingSaveName) doSavePreset(pendingSaveName);
     } else if (firstIssue) {
-        switchTab(firstIssue.type);
+        const p = keyParts(firstIssue.type);
+        switchTab(p.type, p.vi);
         selectCell(firstIssue.index);
         document.getElementById('sheet-grid').scrollIntoView({ behavior: 'smooth', block: 'center' });
     }

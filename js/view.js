@@ -1,20 +1,15 @@
 // js/view.js — QRを読み取った側：データの復元と、閲覧モード
 // （指示ビラ・レイアウトシミュレータ / MIT License）
 
-// 閲覧モード：受け取った車型のタブだけを出し、指示ビラ以外の画面を隠す
-function enterViewMode(types) {
+// 閲覧モード：受け取った1枚だけを出し、指示ビラ以外の画面を隠す（閲覧専用。編集画面には移れない）
+function enterViewMode(keys) {
+    viewKeys = keys;
+    const types = keys.map(k => keyParts(k).type);
     document.body.classList.add('view-mode');
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('hidden', !types.includes(b.dataset.type)));
     document.getElementById('view-process').textContent = project.processName || '受け取った指示ビラ';
-    switchTab(types[0]);
-}
-
-// 「編集画面を開く」：通常の画面に戻す（読み取ったデータはそのまま編集できる）
-function exitViewMode() {
-    document.body.classList.remove('view-mode');
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('hidden'));
-    history.replaceState(null, '', location.pathname + location.search);
-    syncProcessNameInput();
+    const p = keyParts(keys[0]);
+    switchTab(p.type, p.vi);
 }
 
 // QRを読み取って開いたとき、アドレスの後ろのデータからレイアウトを復元する
@@ -32,7 +27,7 @@ async function loadFromUrlHash() {
             ? (i => { const h = String((data.p || [])[i] || ''); return /^[0-9a-f]{6}$/i.test(h) ? '#' + h.toLowerCase() : '#ffffff'; })
             : (i => LEGACY_COLORS[i] || '#ffffff');
         const got = [];
-        TYPES.forEach(t => {
+        SHEET_KEYS.forEach(t => {
             if (data.s[t]) {
                 project.sheets[t] = compactToSheet(data.s[t], colorOf, data.v);
                 got.push(t);
